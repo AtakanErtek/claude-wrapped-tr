@@ -543,7 +543,7 @@ if ((D.langs || []).length) {
   add({ id: 'clock', theme: 'night', dur: 8000, energy: 2, html: () => `
     <div class="content">
       <div class="kicker a" style="--d:.1s">Your Claude clock</div>
-      <div class="h1 a mt1" style="--d:.2s">You're a <span style="color:#FF7AB8">${esc(D.clock?.label || 'Builder')}</span>.</div>
+      <div class="h1 a mt1" style="--d:.2s">You're ${/^[aeiou]/i.test(D.clock?.label || 'Builder') ? 'an' : 'a'} <span style="color:#FF7AB8">${esc(D.clock?.label || 'Builder')}</span>.</div>
       <svg viewBox="0 0 100 100" class="mt2" style="width:78cqw;align-self:center;overflow:visible">${bars}
         <text x="50" y="47" text-anchor="middle" fill="#F3EEE3" style="font:800 7px var(--display)">${esc(D.clock?.peakLabel || '')}</text>
         <text x="50" y="56" text-anchor="middle" fill="#F3EEE3" opacity=".7" style="font:500 3.2px var(--mono)">PEAK HOUR</text>

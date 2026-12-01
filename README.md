@@ -4,6 +4,27 @@ Your year with Claude, told like Spotify Wrapped. Type `/claude-wrapped` in Clau
 
 Presented by AIS. An unofficial fan project, not affiliated with Anthropic or Spotify.
 
+![Claude Wrapped slides: cover, hours, top model, receipts, personality, and the share card](docs/hero.jpg)
+
+## What you'll get
+
+Up to 23 full-screen slides you tap through like a story, with a soundtrack that builds as the reveals get bigger. These screenshots use sample data from a made-up user, so yours will show your own numbers.
+
+| | | | |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/cover.jpg" width="200" alt="Cover slide"> | <img src="docs/first-prompt.jpg" width="200" alt="Your first prompt of the year"> | <img src="docs/days.jpg" width="200" alt="Days active as twelve calendars"> | <img src="docs/hours.jpg" width="200" alt="Hours with Claude"> |
+| The cover | Your first prompt of the year | Every day you showed up | Your hours, after a guess-first quiz |
+| <img src="docs/top-model.jpg" width="200" alt="Top model reveal"> | <img src="docs/skills.jpg" width="200" alt="Most-played skills"> | <img src="docs/receipts.jpg" width="200" alt="The receipts"> | <img src="docs/personality.jpg" width="200" alt="Claude personality"> |
+| Your top model | Your most-played skills | The receipts | Your Claude personality |
+
+Along the way it also covers your top projects, Claude's toolbox, your genres, languages, your Claude clock, your biggest day, what your year would have cost at API prices, and roughly where you rank.
+
+At the end you get a 1080x1920 share card in four colors. It leaves out your prompts and project names, so it's safe to post.
+
+| | | | |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/card-1.jpg" width="200" alt="Share card, orange"> | <img src="docs/card-2.jpg" width="200" alt="Share card, purple"> | <img src="docs/card-3.jpg" width="200" alt="Share card, dark"> | <img src="docs/card-4.jpg" width="200" alt="Share card, pink"> |
+
 ## Install
 
 You need [Claude Code](https://claude.com/claude-code) and Node 18 or newer (`node --version`; get it at [nodejs.org](https://nodejs.org)).
