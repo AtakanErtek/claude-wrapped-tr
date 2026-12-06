@@ -272,45 +272,45 @@ const traits = {
   speed: clamp(sessionsN / activeDaysN / 8),
 };
 const ARCHETYPES = [
-  { key: 'architect', name: 'The Architect', score: traits.build * 0.6 + traits.marathon * 0.4, colors: ['#FF6B35', '#FFD23F'],
-    tagline: 'You came to build, and you built a lot.', desc: 'Most of your Claude time went into making things: new files, big edits, whole systems. You think in blueprints and let Claude lay the bricks.' },
-  { key: 'owl', name: 'The Night Owl', score: traits.night * 1.6, colors: ['#5B2EFF', '#00E5FF'],
-    tagline: 'Your best ideas show up after dark.', desc: 'A big share of your prompts landed after 9 PM. While everyone else slept, you and Claude were shipping.' },
-  { key: 'lark', name: 'The Early Bird', score: traits.early * 1.4, colors: ['#FFB703', '#FF5D8F'],
-    tagline: 'Coffee, then Claude.', desc: 'You get your best work done before most people open their laptops. Your mornings are where the magic happens.' },
-  { key: 'delegator', name: 'The Delegator', score: traits.delegate * 1.1, colors: ['#00C2A8', '#B4FF39'],
-    tagline: 'Why do it alone when you can run a team?', desc: 'You spun up subagents like a manager with an unlimited hiring budget. You run Claude like a team, not a chat.' },
-  { key: 'shipper', name: 'The Shipper', score: traits.shipper, colors: ['#FF3D71', '#FFC93C'],
-    tagline: 'If it is not committed, it did not happen.', desc: 'Your sessions end in commits. You treat Claude as a teammate who has to get things out the door.' },
-  { key: 'toolsmith', name: 'The Toolsmith', score: traits.toolsmith * 0.9, colors: ['#7B2FF7', '#F72585'],
-    tagline: 'You built the tools that build the things.', desc: 'Skills, slash commands, and connectors run your workflow. You have turned Claude into your own custom machine.' },
-  { key: 'marathoner', name: 'The Marathoner', score: traits.marathon * 0.85, colors: ['#0EAD69', '#3BCEAC'],
-    tagline: 'You do not start a session. You move in.', desc: 'Your sessions run long and deep. Once you pick up a problem, you stay with it until it is done.' },
-  { key: 'speedrunner', name: 'The Speedrunner', score: (1 - traits.marathon) * 0.45 + traits.speed * 0.45, colors: ['#FF006E', '#3A86FF'],
-    tagline: 'In, done, next.', desc: 'Lots of short, sharp sessions. You know exactly what you want, you ask for it, and you move on.' },
-  { key: 'wordsmith', name: 'The Wordsmith', score: caseShare('Writing & content') * 1.8, colors: ['#E63946', '#F1FAEE'],
-    tagline: 'Your keyboard has a voice.', desc: 'Scripts, posts, emails, and outlines. Claude was your writing partner more than your coding partner.' },
-  { key: 'detective', name: 'The Detective', score: caseShare('Fixing bugs') * 1.8 + traits.research * 0.15, colors: ['#2EC4B6', '#CBF3F0'],
-    tagline: 'No bug survives you.', desc: 'You spent the year hunting down what was broken and why. Error messages do not scare you. They tell you where to look.' },
-  { key: 'explorer', name: 'The Explorer', score: traits.variety * 0.6 + traits.research * 0.3, colors: ['#FB8500', '#8ECAE6'],
-    tagline: 'A new project every time you blink.', desc: 'You bounced across more projects than most people touch in a career. Curiosity is your operating system.' },
-  { key: 'diplomat', name: 'The Diplomat', score: traits.polite * 0.8, colors: ['#FF8FAB', '#FFE5EC'],
-    tagline: 'Manners, even with machines.', desc: 'You said please and thank you more than almost anyone. When the AI takes over, you are on the safe list.' },
+  { key: 'architect', name: 'Mimar', score: traits.build * 0.6 + traits.marathon * 0.4, colors: ['#FF6B35', '#FFD23F'],
+    tagline: 'İnşa etmeye geldin ve epey inşa ettin.', desc: 'Claude ile geçen zamanının çoğu bir şeyler üretmeye gitti: yeni dosyalar, büyük düzenlemeler, koca sistemler. Sen planı çiziyorsun, tuğlaları Claude diziyor.' },
+  { key: 'owl', name: 'Gece Kuşu', score: traits.night * 1.6, colors: ['#5B2EFF', '#00E5FF'],
+    tagline: 'En iyi fikirlerin hava karardıktan sonra geliyor.', desc: 'Prompt\'larının büyük kısmı akşam 9\'dan sonra geldi. Herkes uyurken sen ve Claude iş çıkarıyordunuz.' },
+  { key: 'lark', name: 'Erkenci Kuş', score: traits.early * 1.4, colors: ['#FFB703', '#FF5D8F'],
+    tagline: 'Önce kahve, sonra Claude.', desc: 'Çoğu insan bilgisayarını açmadan en iyi işini bitirmiş oluyorsun. Sihir sabahları oluyor.' },
+  { key: 'delegator', name: 'Görev Dağıtıcı', score: traits.delegate * 1.1, colors: ['#00C2A8', '#B4FF39'],
+    tagline: 'Bir ekibin varken neden tek başına yapasın?', desc: 'Sınırsız işe alım bütçesi olan bir yönetici gibi alt ajanlar çalıştırdın. Claude\'u bir sohbet gibi değil, bir ekip gibi yönetiyorsun.' },
+  { key: 'shipper', name: 'Teslimatçı', score: traits.shipper, colors: ['#FF3D71', '#FFC93C'],
+    tagline: 'Commit edilmediyse olmamıştır.', desc: 'Oturumların commit ile bitiyor. Claude\'a, işi kapıdan çıkarması gereken bir takım arkadaşı gibi davranıyorsun.' },
+  { key: 'toolsmith', name: 'Alet Ustası', score: traits.toolsmith * 0.9, colors: ['#7B2FF7', '#F72585'],
+    tagline: 'Bir şeyleri yapan aletleri sen yaptın.', desc: 'İş akışını skill\'ler, slash komutları ve bağlayıcılar yürütüyor. Claude\'u kendine özel bir makineye çevirdin.' },
+  { key: 'marathoner', name: 'Maratoncu', score: traits.marathon * 0.85, colors: ['#0EAD69', '#3BCEAC'],
+    tagline: 'Sen oturum başlatmıyorsun, taşınıyorsun.', desc: 'Oturumların uzun ve derin. Bir problemi eline aldığında, bitene kadar bırakmıyorsun.' },
+  { key: 'speedrunner', name: 'Hız Rekortmeni', score: (1 - traits.marathon) * 0.45 + traits.speed * 0.45, colors: ['#FF006E', '#3A86FF'],
+    tagline: 'Gir, bitir, sıradaki.', desc: 'Bir sürü kısa ve keskin oturum. Ne istediğini tam biliyorsun, istiyorsun ve yoluna devam ediyorsun.' },
+  { key: 'wordsmith', name: 'Kelime Ustası', score: caseShare('Writing & content') * 1.8, colors: ['#E63946', '#F1FAEE'],
+    tagline: 'Klavyenin bir sesi var.', desc: 'Senaryolar, gönderiler, e-postalar, taslaklar. Claude kod ortağından çok yazı ortağın oldu.' },
+  { key: 'detective', name: 'Dedektif', score: caseShare('Fixing bugs') * 1.8 + traits.research * 0.15, colors: ['#2EC4B6', '#CBF3F0'],
+    tagline: 'Senden kaçan hata olmuyor.', desc: 'Yılı neyin bozuk olduğunu ve nedenini kovalayarak geçirdin. Hata mesajları seni korkutmuyor, nereye bakacağını söylüyor.' },
+  { key: 'explorer', name: 'Kaşif', score: traits.variety * 0.6 + traits.research * 0.3, colors: ['#FB8500', '#8ECAE6'],
+    tagline: 'Göz açıp kapayıncaya kadar yeni bir proje.', desc: 'Çoğu insanın bir kariyer boyunca dokunduğundan fazla projeye atladın. Merak senin işletim sistemin.' },
+  { key: 'diplomat', name: 'Diplomat', score: traits.polite * 0.8, colors: ['#FF8FAB', '#FFE5EC'],
+    tagline: 'Makinelere bile kibar.', desc: 'Neredeyse herkesten daha çok "lütfen" ve "teşekkürler" dedin. Yapay zekâ dünyayı ele geçirdiğinde güvenli listedesin.' },
 ];
 const persona = ARCHETYPES.reduce((b, a) => (a.score > b.score ? a : b));
 const runnerUp = ARCHETYPES.filter(a => a !== persona).reduce((b, a) => (a.score > b.score ? a : b));
 const meanHour = A.hours.reduce((a, n, h) => a + n * h, 0) / hoursTotal;
 const code = [
-  traits.build >= 0.3 ? 'B' : 'R',
-  (A.subagentsSpawned || 0) / sessionsN >= 0.5 ? 'D' : 'S',
-  traits.night > traits.early || meanHour >= 15 ? 'O' : 'L',
-  medianSession >= 20 ? 'M' : 'Q',
+  traits.build >= 0.3 ? 'K' : 'A',
+  (A.subagentsSpawned || 0) / sessionsN >= 0.5 ? 'D' : 'T',
+  traits.night > traits.early || meanHour >= 15 ? 'G' : 'S',
+  medianSession >= 20 ? 'U' : 'Ç',
 ].join('');
 const codeLegend = {
-  B: ['Builder', 'You write more than you read.'], R: ['Reader', 'You explore before you touch anything.'],
-  D: ['Delegator', 'You hand work to subagents.'], S: ['Solo', 'You and Claude, one on one.'],
-  O: ['Owl', 'You peak late.'], L: ['Lark', 'You peak early.'],
-  M: ['Marathon', 'Long, deep sessions.'], Q: ['Quick', 'Short, sharp sessions.'],
+  K: ['Kurucu', 'Okuduğundan çok yazıyorsun.'], A: ['Araştırmacı', 'Bir şeye dokunmadan önce keşfediyorsun.'],
+  D: ['Dağıtıcı', 'İşi alt ajanlara veriyorsun.'], T: ['Tek başına', 'Sen ve Claude, baş başa.'],
+  G: ['Gece', 'Geç saatlerde açılıyorsun.'], S: ['Sabah', 'Erken saatlerde açılıyorsun.'],
+  U: ['Uzun', 'Uzun, derin oturumlar.'], Ç: ['Çabuk', 'Kısa, keskin oturumlar.'],
 };
 
 // ---------- name ----------
@@ -325,8 +325,8 @@ if (!name || name === true) {
 const heat = {};
 for (const k of activeDayKeys) heat[k] = A.days[k].prompts || Math.max(1, Math.round((A.days[k].msgs || 0) / 4));
 const peakHour = A.hours.indexOf(Math.max(...A.hours));
-const fmtHour = h => `${h % 12 || 12} ${h < 12 ? 'AM' : 'PM'}`;
-const clockLabel = peakHour >= 21 || peakHour < 4 ? 'Night Owl' : peakHour < 10 ? 'Early Bird' : peakHour < 13 ? 'Morning Builder' : peakHour < 18 ? 'Afternoon Grinder' : 'Evening Shipper';
+const fmtHour = h => `${String(h).padStart(2, '0')}:00`;
+const clockLabel = peakHour >= 21 || peakHour < 4 ? 'Gece Kuşu' : peakHour < 10 ? 'Erkenci Kuş' : peakHour < 13 ? 'Sabah Mesaicisi' : peakHour < 18 ? 'Öğleden Sonra Çalışkanı' : 'Akşam Teslimatçısı';
 const firstDay = activeDayKeys[0] || null;
 const yearStart = `${YEAR}-01-01`;
 const codeFirstDay = codeDayKeys[0] || null;
@@ -366,8 +366,8 @@ const data = {
   personality: { key: persona.key, name: persona.name, tagline: persona.tagline, desc: persona.desc, colors: persona.colors, runnerUp: runnerUp.name,
     code, legend: code.split('').map(c => ({ letter: c, word: codeLegend[c][0], line: codeLegend[c][1] })),
     traits: [
-      { label: 'Builder', value: traits.build }, { label: 'Night owl', value: traits.night },
-      { label: 'Delegator', value: traits.delegate }, { label: 'Marathoner', value: traits.marathon },
+      { label: 'Kurucu', value: traits.build }, { label: 'Gece kuşu', value: traits.night },
+      { label: 'Dağıtıcı', value: traits.delegate }, { label: 'Maratoncu', value: traits.marathon },
     ] },
 };
 
@@ -376,11 +376,8 @@ fs.mkdirSync(OUT_DIR, { recursive: true });
 const jsonPath = path.join(OUT_DIR, `claude-wrapped-${YEAR}.json`);
 fs.writeFileSync(jsonPath, JSON.stringify(data, null, 2));
 const tpl = fs.readFileSync(path.join(SKILL, 'assets', 'template.html'), 'utf8');
-const b64 = f => fs.readFileSync(path.join(SKILL, 'assets', f)).toString('base64');
 const html = tpl
-  .replace('/*__WRAPPED_DATA__*/null', JSON.stringify(data).replace(/</g, '\\u003c'))
-  .replaceAll('__AIS_LOGO_DARK__', 'data:image/png;base64,' + b64('ais-logo-on-dark.png'))
-  .replaceAll('__AIS_LOGO_LIGHT__', 'data:image/png;base64,' + b64('ais-logo-on-light.png'));
+  .replace('/*__WRAPPED_DATA__*/null', JSON.stringify(data).replace(/</g, '\\u003c'));
 const htmlPath = path.join(OUT_DIR, `claude-wrapped-${YEAR}.html`);
 fs.writeFileSync(htmlPath, html);
 

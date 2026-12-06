@@ -88,7 +88,7 @@ function messageText(m) {
   return typeof m.content === 'string' ? m.content : '';
 }
 
-const CHAT_PROJECT = 'Claude app chats';
+const CHAT_PROJECT = 'Claude uygulaması sohbetleri';
 
 // Turns the export into the same aggregate shape the Claude Code scanner produces, plus a chat summary.
 export function scanChatExport(input, year) {
@@ -152,7 +152,7 @@ export function scanChatExport(input, year) {
     chat.conversations++;
     for (const k of S.days) day(k).sessions++;
     if (!chat.longest || msgs.length > chat.longest.messages)
-      chat.longest = { name: String(conv.name || '').trim().slice(0, 80) || 'Untitled chat', messages: msgs.length, date: dayKey(new Date(S.start)) };
+      chat.longest = { name: String(conv.name || '').trim().slice(0, 80) || 'Adsız sohbet', messages: msgs.length, date: dayKey(new Date(S.start)) };
     A.sessions.push({
       project: CHAT_PROJECT, cwd: null, start: S.start, end: S.end, activeMin: Math.round(S.activeMs / 60000),
       prompts: S.prompts, msgs: S.msgs, tokens: 0, entry: 'claude.ai', cat: categorize(S.text), weekday: new Date(S.start).getDay(),

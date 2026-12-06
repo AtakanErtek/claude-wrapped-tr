@@ -16,11 +16,33 @@ export const CATEGORIES = [
   ['Testing & review', /\b(test|tests|testing|review|audit|verify|check|qa|lint|coverage)\b/g],
 ];
 
+// Turkish stems. Turkish adds suffixes ("düzelt" -> "düzeltir misin"), so these match a word START,
+// not a whole word. JS \b does not see letters like ö/ç/ş as word characters, hence \p{L}.
+const trStems = s => new RegExp(`(?<!\\p{L})(?:${s})`, 'gu');
+const TR_CATEGORIES = {
+  'Building apps & sites': trStems('uygulama|sayfa|bileşen|arayüz|özellik|oluştur|geliştir|ekle(?!nti)|eklenti|oyun|prototip|portfolyo'),
+  'Fixing bugs': trStems('hata|düzelt|bozuk|bozul|çalışmıyor|çöküyor|çöktü|sorun|patlıyor|olmuyor'),
+  'Automation & agents': trStems('otomasyon|otomatik|iş akışı|ajan|zamanla|entegrasyon'),
+  'Writing & content': trStems('yaz(?!ılım)|metin|gönderi|paylaşım|e-?posta|makale|başlık|açıklama|çevir|özgeçmiş|teklif'),
+  'Data & analysis': trStems('veri|analiz|tablo|grafik|rapor|istatistik|hesapla'),
+  'Research & learning': trStems('araştır|açıkla|nedir|nasıl|öğren|karşılaştır|özetle|anlat|neden|niye'),
+  'Design & media': trStems('tasarım|tasarla|görsel|resim|animasyon|renk|yazı tipi|stil|marka|fotoğraf|müzik|kapak'),
+  'DevOps & setup': trStems('kurulum|kurar mısın|yükle|ayarla|yapılandır|sunucu|yayınla|alan adı'),
+  'Refactoring & cleanup': trStems('yeniden düzenle|temizle|sadeleştir|toparla|yeniden adlandır|taşı'),
+  'Testing & review': trStems('incele|gözden geçir|denetle|doğrula|kontrol'),
+};
+
+// "İ".toLowerCase() leaves a combining dot behind; drop it so Turkish stems still match.
+export const lower = s => s.toLowerCase().replace(/̇/g, '');
+
 export function categorize(text) {
   if (!text) return 'Everything else';
-  const t = text.toLowerCase();
+  const t = lower(text);
   let cat = null, best = 0;
-  for (const [name, re] of CATEGORIES) { const m = t.match(re); if (m && m.length > best) { best = m.length; cat = name; } }
+  for (const [name, re] of CATEGORIES) {
+    const n = (t.match(re) || []).length + (t.match(TR_CATEGORIES[name]) || []).length;
+    if (n > best) { best = n; cat = name; }
+  }
   return cat || 'Everything else';
 }
 
@@ -56,27 +78,39 @@ export function newAgg() {
   };
 }
 
+// Turkish receipts. Not global, since .test() on a /g regex keeps state between calls.
+// Short words get an end check too, so "lan" does not match "landing".
+const trWord = s => new RegExp(`(?<!\\p{L})(?:${s})`, 'u');
+const TR_RECEIPTS = {
+  please: trWord('lütfen|rica etsem|rica ederim'),
+  thanks: trWord('teşekkür|sağ ?ol|eyvallah|eline sağlık|tşk|mersi(?!\\p{L})'),
+  sorry: trWord('pardon|özür|kusura bakma'),
+  swears: trWord('(?:amk|aq|lan|yuh)(?!\\p{L})|siktir|sikeyim|kahretsin|lanet'),
+  pushback: trWord('yanlış|ha[lâ]a (?:çalışmıyor|olmadı|bozuk|aynı)|olmadı|istediğim bu değil|tekrar dene|bozdun'),
+  wow: trWord('harika|mükemmel|süper|muhteşem|efsane|bayıldım|şahane|vay(?!\\p{L})|çok güzel'),
+};
+
 // Counts one human prompt into the aggregate: words, the receipts, questions, and ALL CAPS.
 // Returns the prompt's word count.
 export function scorePrompt(A, prompt) {
   const words = wordCount(prompt);
   A.promptWords += words;
-  const low = prompt.toLowerCase();
-  if (/\b(please|pls|plz)\b/.test(low)) A.please++;
-  if (/\b(thank you|thanks|thx|ty|appreciate it)\b/.test(low)) A.thanks++;
-  if (/\b(sorry|my bad|apologies)\b/.test(low)) A.sorry++;
-  if (/\b(wtf|wth|ffs|fuck\w*|shit\w*|damn\w*|goddamn|ugh+|bruh)\b/.test(low)) A.swears++;
-  if (/\b(that'?s wrong|still (not|broken|doesn'?t|isn'?t)|not what i (asked|wanted)|doesn'?t work|try again|you broke|nope)\b/.test(low)) A.pushback++;
-  if (/\b(wow|amazing|incredible|perfect|beautiful|love it|nailed it|awesome|insane)\b/.test(low)) A.wow++;
+  const low = lower(prompt);
+  if (/\b(please|pls|plz)\b/.test(low) || TR_RECEIPTS.please.test(low)) A.please++;
+  if (/\b(thank you|thanks|thx|ty|appreciate it)\b/.test(low) || TR_RECEIPTS.thanks.test(low)) A.thanks++;
+  if (/\b(sorry|my bad|apologies)\b/.test(low) || TR_RECEIPTS.sorry.test(low)) A.sorry++;
+  if (/\b(wtf|wth|ffs|fuck\w*|shit\w*|damn\w*|goddamn|ugh+|bruh)\b/.test(low) || TR_RECEIPTS.swears.test(low)) A.swears++;
+  if (/\b(that'?s wrong|still (not|broken|doesn'?t|isn'?t)|not what i (asked|wanted)|doesn'?t work|try again|you broke|nope)\b/.test(low) || TR_RECEIPTS.pushback.test(low)) A.pushback++;
+  if (/\b(wow|amazing|incredible|perfect|beautiful|love it|nailed it|awesome|insane)\b/.test(low) || TR_RECEIPTS.wow.test(low)) A.wow++;
   if (prompt.includes('?')) A.questions++;
-  const letters = prompt.replace(/[^A-Za-z]/g, '');
-  if (letters.length >= 12 && letters.replace(/[^A-Z]/g, '').length / letters.length > 0.75) A.allCaps++;
+  const letters = prompt.replace(/[^A-Za-zÇĞİÖŞÜçğıöşü]/g, '');
+  if (letters.length >= 12 && letters.replace(/[^A-ZÇĞİÖŞÜ]/g, '').length / letters.length > 0.75) A.allCaps++;
   return words;
 }
 
 // Counts one Claude reply's text: words and the catchphrases.
 export function scoreReply(A, text) {
   A.claudeWords += wordCount(text);
-  if (/absolutely right/i.test(text)) A.absolutelyRight++;
-  if (/great question/i.test(text)) A.greatQuestion++;
+  if (/absolutely right|haklısın/i.test(text)) A.absolutelyRight++;
+  if (/great question|güzel soru|harika (bir )?soru/i.test(text)) A.greatQuestion++;
 }

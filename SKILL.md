@@ -1,75 +1,82 @@
 ---
 name: claude-wrapped
-description: Use when someone says "claude wrapped", "/claude-wrapped", "my Claude Wrapped", "my year with Claude", "my year in Claude Code", or asks for a Spotify Wrapped style recap of how they used Claude. Reads the local Claude Code history on this computer (sessions, prompts, models, skills, tools, projects, hours), plus a claude.ai chat export if they give one, then builds a Wrapped-style story page with music, a guess-the-number quiz, a Claude personality, and a shareable 1080x1920 summary card, presented by AIS. Nothing is uploaded.
-argument-hint: [path to claude.ai export zip] [--year 2026] [--name Alex]
+description: Use when someone says "claude wrapped", "/claude-wrapped", "my Claude Wrapped", "my year with Claude", "Claude Wrapped'im", "Claude ile yılım", "Claude yıl özeti", or asks for a Spotify Wrapped style recap of how they used Claude. Reads the local Claude Code history on this computer (sessions, prompts, models, skills, tools, projects, hours), plus a claude.ai chat export if they give one, then builds a Turkish Wrapped-style story page with music, a guess-the-number quiz, a Claude personality, and a shareable 1080x1920 summary card. Nothing is uploaded.
+argument-hint: [claude.ai dışa aktarma zip'inin yolu] [--year 2026] [--name Deniz]
 ---
 
-# Claude Wrapped
+# Claude Wrapped (Türkçe)
 
-One command turns a person's Claude history into a Spotify Wrapped style story: up to 23 full-screen slides with a soundtrack, then a share card they can save and post. Everything runs on their computer. No API key, no install, no upload.
+Tek bir komut, kişinin Claude geçmişini Spotify Wrapped tarzında bir hikâyeye çevirir: müzikli, en fazla 23 tam ekran slayt ve sonunda kaydedip paylaşabileceği bir kart. Sayfa Türkçedir. Her şey kişinin bilgisayarında çalışır. API anahtarı, kurulum veya yükleme yok.
 
-It reads two sources:
+Kullanıcıyla Türkçe konuş.
 
-- **Claude Code session logs** on this computer. Always read, and the main source.
-- **A claude.ai chat export**, only when the user provides one. It adds their Claude app chats to the same story, plus an "In the Claude app" slide.
+İki kaynağı okur:
 
-## Run it
+- **Bu bilgisayardaki Claude Code oturum kayıtları.** Her zaman okunur, ana kaynak budur.
+- **claude.ai sohbet dışa aktarması**, sadece kullanıcı verirse. Claude uygulamasındaki sohbetleri aynı hikâyeye ekler ve bir "Claude uygulamasında" slaytı açar.
 
-1. Check Node is there (18 or newer):
+## Çalıştırma
+
+1. Node'un kurulu olduğuna bak (18 veya üstü):
 
    ```bash
    node --version
    ```
 
-   If it's missing, tell them to install Node LTS from nodejs.org and stop.
+   Yoksa, nodejs.org'dan Node LTS kurmasını söyle ve dur.
 
-2. Work out whether there's a chat export to include:
-   - If they gave a path to a claude.ai export (a `.zip`, the unzipped folder, or `conversations.json`), pass it with `--chat`.
-   - If they say they downloaded their export but didn't give a path, look for the newest `data-*.zip` in their Downloads folder, tell them which file you found, and confirm before using it. It holds their private chats.
-   - Otherwise run without `--chat`. Don't ask about an export unless step 3 finds no Claude Code history.
+2. Eklenecek bir sohbet dışa aktarması olup olmadığına karar ver:
+   - claude.ai dışa aktarmasının yolunu verdiyse (`.zip`, açılmış klasör ya da `conversations.json`), `--chat` ile geçir.
+   - Dışa aktarmayı indirdiğini söyleyip yol vermediyse, İndirilenler klasöründeki en yeni `data-*.zip` dosyasını bul, hangi dosyayı bulduğunu söyle ve kullanmadan önce onay al. İçinde özel sohbetleri var.
+   - Aksi halde `--chat` olmadan çalıştır. 3. adım hiç Claude Code geçmişi bulamazsa dışa aktarmayı sor, öncesinde sorma.
 
-3. Build the Wrapped. Pass any other arguments they gave (`--year`, `--name`). The script prints progress to stderr and the finished page path to stdout, then opens the page in their browser.
+3. Wrapped'i oluştur. Verdiği diğer argümanları da geçir (`--year`, `--name`). Script ilerlemeyi stderr'e (İngilizce), bitmiş sayfanın yolunu stdout'a yazar ve sayfayı tarayıcıda açar.
 
    ```bash
-   node "<this skill folder>/scripts/wrapped.mjs" [--chat "<export path>"]
+   node "<bu skill klasörü>/scripts/wrapped.mjs" [--chat "<dışa aktarma yolu>"]
    ```
 
-   - Big histories take a minute or two (about 2 minutes for 30 GB). Run it in the background if your harness allows, and tell them it's scanning.
-   - `--no-open` skips opening the browser. `--out <dir>` changes where files go (default `~/claude-wrapped/`).
-   - `--year 2025` builds an earlier year if their history reaches back that far.
-   - If it exits saying there's no history, they've barely used Claude Code on this computer. If they mostly use the Claude app, walk them through the export: on claude.ai or Claude Desktop, Settings > Privacy > Export data. Anthropic emails a download link that expires after 24 hours and isn't available from the phone apps. On Team and Enterprise plans an owner may have to allow it. Then run again with `--chat`.
-   - If it says it couldn't read the export, it still builds from the Claude Code logs when there are any. Tell them what failed.
+   - Büyük geçmişler bir iki dakika sürer (30 GB için yaklaşık 2 dakika). Ortamın izin veriyorsa arka planda çalıştır ve kullanıcıya taradığını söyle.
+   - `--no-open` tarayıcıyı açmaz. `--out <klasör>` dosyaların yerini değiştirir (varsayılan `~/claude-wrapped/`).
+   - `--year 2025`, geçmiş o kadar eskiye uzanıyorsa önceki bir yılı oluşturur.
+   - Geçmiş olmadığını söyleyerek çıkarsa, kullanıcı bu bilgisayarda Claude Code'u neredeyse hiç kullanmamıştır. Çoğunlukla Claude uygulamasını kullanıyorsa dışa aktarmayı anlat: claude.ai'de ya da Claude Desktop'ta Ayarlar > Gizlilik > Export data. Anthropic 24 saat geçerli bir indirme bağlantısı e-postalar; telefon uygulamalarından yapılamaz. Team ve Enterprise planlarında bir yöneticinin izin vermesi gerekebilir. Sonra `--chat` ile yeniden çalıştır.
+   - Dışa aktarmayı okuyamadığını söylerse, Claude Code kayıtları varsa yine onlardan oluşturur. Neyin başarısız olduğunu kullanıcıya söyle.
 
-4. Read the JSON written next to the page (`claude-wrapped-<year>.json`) and give them a short teaser, without spoiling the reveals: their hours, top model, and that a personality is waiting at the end. Then give the page path and tell them to turn the sound on and tap through.
+4. Sayfanın yanına yazılan JSON'u (`claude-wrapped-<yıl>.json`) oku ve sürprizleri bozmadan kısa bir ön gösterim ver: saatleri, favori modeli ve sonunda bir kişiliğin beklediğini. Sonra sayfanın yolunu ver, sesi açıp dokunarak ilerlemesini söyle.
 
-5. If `coverage.partial` is true in the JSON, tell them in one line: Claude Code deletes sessions older than 30 days by default, so the Claude Code part of their Wrapped starts on `coverage.codeFirstDay`. Adding `"cleanupPeriodDays": 400` to `~/.claude/settings.json` keeps a full year for next time. Don't change their settings for them unless they ask. If they also use the Claude app, a chat export fills in the rest of the year, because claude.ai keeps chat history.
+5. JSON'da `coverage.partial` true ise tek satırda söyle: Claude Code varsayılan olarak 30 günden eski oturumları siler, bu yüzden Wrapped'in Claude Code kısmı `coverage.codeFirstDay` tarihinde başlıyor. `~/.claude/settings.json` dosyasına `"cleanupPeriodDays": 400` eklemek gelecek sefer için tam bir yılı tutar. Kullanıcı istemedikçe ayarlarını kendin değiştirme. Claude uygulamasını da kullanıyorsa, sohbet dışa aktarması yılın geri kalanını doldurur, çünkü claude.ai sohbet geçmişini tutar.
 
-## What's in the story
+## Hikâyede neler var
 
-Cover, first prompt of the year (typed out), days active as twelve little calendars with the longest streak, a guess-the-hours quiz, hours with Claude, prompts and words (as a shelf of novels), top model reveal, top projects, the Claude app (chats, messages, artifacts, projects, files, longest chat; only with an export), most-played skills, Claude's toolbox, use-case "genres", languages, the Claude clock (peak hour and a time-of-day label), the biggest day, the receipts (please, thank you, "You're absolutely right", Esc presses), the API-price value of the year, a top-percent estimate, the Claude personality (12 types plus a four-letter code), and the share card.
+Kapak, yılın ilk prompt'u (yazılarak), on iki küçük takvimde aktif günler ve en uzun seri, saat tahmin oyunu, Claude ile geçen saatler, prompt'lar ve kelimeler (roman rafı olarak), favori model, en çok çalışılan projeler, Claude uygulaması (sohbetler, mesajlar, artifact'ler, projeler, dosyalar, en uzun sohbet; sadece dışa aktarmayla), en çok kullanılan skill'ler, Claude'un alet çantası, iş türleri, diller, Claude saati (en yoğun saat ve bir saat tipi), en yoğun gün, kanıtlar (lütfen, teşekkürler, "Kesinlikle haklısın", Esc basmaları), yılın API fiyatlarıyla değeri, dilim tahmini, Claude kişiliği (12 tip ve dört harfli bir kod) ve paylaşım kartı.
 
-Slides without data are skipped. A chat-only Wrapped has no model, skills, tools, languages, value, or top-percent slides, because the export doesn't carry that data.
+Verisi olmayan slaytlar atlanır. Sadece sohbetten oluşan bir Wrapped'de model, skill, alet, dil, değer ve dilim slaytları olmaz, çünkü dışa aktarma bu verileri taşımaz.
 
-Controls: tap the right side to go forward, the left side to go back, press and hold to pause. Arrow keys, space, `p` (pause), and `m` (mute) work on desktop. `?mute=1` on the URL starts muted. `?demo=1` shows sample data.
+Kontroller: ileri gitmek için sağ tarafa, geri gitmek için sol tarafa dokun, duraklatmak için basılı tut. Masaüstünde ok tuşları, boşluk, `p` (duraklat) ve `m` (sessiz) çalışır. URL'ye `?mute=1` eklemek sessiz başlatır. `?demo=1` örnek veriyi gösterir.
 
-## Privacy
+## Türkçe desteği
 
-- The scan reads `~/.claude/projects/**.jsonl`, `~/.claude/history.jsonl`, and `~/.claude/stats-cache.json` (or `CLAUDE_CONFIG_DIR` if set), plus the export file they point it at. Nothing leaves the machine.
-- The page shows the first prompt of the year, project folder names, and the title of their longest chat. The share card never shows prompt text, project names, or chat titles, so it's safe to post.
-- Say so if they ask whether it's safe to share.
+- Kanıtlar ve iş türleri hem İngilizce hem Türkçe ifadeleri sayar ("lütfen", "teşekkür", "harika", "yanlış", "düzelt", "oluştur" gibi). Türkçe ekler yüzünden Türkçe kalıplar kelimenin başından eşleşir. Kurallar `scripts/common.mjs` içinde.
+- İş türlerinin iç adları İngilizcedir (puanlama bunlara bakar); sayfa bunları `assets/template.html` içindeki `GENRES` tablosuyla Türkçe gösterir.
+- Kişilik metinleri ve kod harfleri (K/A, D/T, G/S, U/Ç) `scripts/wrapped.mjs` içinde.
 
-## Files
+## Gizlilik
 
-- `scripts/wrapped.mjs`: walks the history, runs the scan on worker threads, merges the chat export, computes the stats, writes the JSON and the page.
-- `scripts/scan-worker.mjs`: parses Claude Code transcripts (models, tools, skills, slash commands, MCP, languages, use cases, receipts, active time).
-- `scripts/chat-export.mjs`: reads the claude.ai export (zip, folder, or `conversations.json`) into the same shape.
-- `scripts/common.mjs`: the scoring rules both readers share (genres, receipts, word counts).
-- `assets/template.html`: the story player, music engine, and share card. The data and the AIS logos are inlined into it, so the output is one self-contained HTML file.
-- `assets/ais-logo-on-*.png`: the AIS horizontal lockup for the "Presented by" footer. Never recolor it or add effects.
+- Tarama `~/.claude/projects/**.jsonl`, `~/.claude/history.jsonl` ve `~/.claude/stats-cache.json` dosyalarını (ya da ayarlıysa `CLAUDE_CONFIG_DIR`) ve kullanıcının gösterdiği dışa aktarma dosyasını okur. Hiçbir şey bilgisayardan çıkmaz.
+- Sayfa yılın ilk prompt'unu, proje klasörlerinin adlarını ve en uzun sohbetin başlığını gösterir. Paylaşım kartı asla prompt metni, proje adı veya sohbet başlığı göstermez, yani paylaşmak güvenlidir.
+- Paylaşmanın güvenli olup olmadığını sorarsa bunu söyle.
 
-## Estimates
+## Dosyalar
 
-- Hours are wall-clock time with Claude actively working or being prompted, with gaps over 10 minutes cut. Parallel sessions and chats are counted once, and the "Claude logged X hours" line shows the summed total.
-- Value uses Anthropic list prices per model on Claude Code token counts. Chats add nothing to it, since the export has no token counts. It isn't what a subscriber paid, and the slide says so.
-- The top percent comes from a log-normal fit to Anthropic's published Claude Code figure (about $13 per active day on average, under $30 for 90% of users). It's an estimate, and the slide footnote says that too.
-- The claude.ai export format isn't published. The reader accepts both message shapes seen so far (a `text` field and `content` blocks). If a real export reads as zero chats, check its `conversations.json` against `chat-export.mjs`.
+- `scripts/wrapped.mjs`: geçmişi dolaşır, taramayı worker thread'lerde çalıştırır, sohbet dışa aktarmasını birleştirir, istatistikleri hesaplar, JSON'u ve sayfayı yazar.
+- `scripts/scan-worker.mjs`: Claude Code kayıtlarını ayrıştırır (modeller, aletler, skill'ler, slash komutları, MCP, diller, iş türleri, kanıtlar, aktif süre).
+- `scripts/chat-export.mjs`: claude.ai dışa aktarmasını (zip, klasör ya da `conversations.json`) aynı biçime okur.
+- `scripts/common.mjs`: iki okuyucunun paylaştığı puanlama kuralları (iş türleri, kanıtlar, kelime sayıları), İngilizce ve Türkçe.
+- `assets/template.html`: hikâye oynatıcısı, müzik motoru ve paylaşım kartı. Veri içine gömülür, böylece çıktı tek parça bir HTML dosyasıdır.
+
+## Tahminler
+
+- Saatler, Claude'un aktif çalıştığı ya da prompt aldığı gerçek süredir; 10 dakikadan uzun boşluklar kesilir. Paralel oturumlar ve sohbetler bir kez sayılır; "Claude senin adına toplam X saat çalıştı" satırı toplanmış süreyi gösterir.
+- Değer, Claude Code token sayılarına model başına Anthropic liste fiyatlarının uygulanmasıdır. Sohbetler bir şey eklemez, çünkü dışa aktarmada token sayısı yoktur. Abonenin ödediği tutar değildir ve slayt bunu söyler.
+- Dilim tahmini, Anthropic'in yayımladığı Claude Code rakamına (aktif gün başına ortalama yaklaşık $13, kullanıcıların %90'ı için $30'ın altında) uydurulan log-normal bir dağılımdan gelir. Bir tahmindir ve slayt dipnotu da bunu söyler.
+- claude.ai dışa aktarma biçimi yayımlanmamıştır. Okuyucu şimdiye kadar görülen iki mesaj biçimini de kabul eder (`text` alanı ve `content` blokları). Gerçek bir dışa aktarma sıfır sohbet okunursa, `conversations.json` dosyasını `chat-export.mjs` ile karşılaştır.
