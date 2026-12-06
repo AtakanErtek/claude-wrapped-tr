@@ -482,8 +482,8 @@ if (CH && CH.conversations) {
       ${shapes([{k:'stripes',x:64,y:4,w:40,c:'#FFC53D',o:.7,r:-10},{k:'circle',x:-20,y:80,w:48,c:'#A3F0C4',o:.25}])}
       <div class="content">
         <div class="kicker a" style="--d:.1s">Tekrar tekrar</div>
-        <div class="h2 a mt1" style="--d:.2s">En çok çaldığın ${(D.skills || []).length ? "skill'ler" : 'komutlar'}.</div>
-        <div class="rank mt3">${list.slice(0, 5).map((s, i) => `<div class="row slideL" style="--d:${.5 + i*.18}s"><span class="n" style="color:#FFC53D">${i+1}</span><span class="t"><b>/${esc(s.name)}</b><small>${fmt(s.count)} kez çalındı</small></span></div>`).join('')}</div>
+        <div class="h2 a mt1" style="--d:.2s">En çok kullandığın ${(D.skills || []).length ? "skill'ler" : 'komutlar'}.</div>
+        <div class="rank mt3">${list.slice(0, 5).map((s, i) => `<div class="row slideL" style="--d:${.5 + i*.18}s"><span class="n" style="color:#FFC53D">${i+1}</span><span class="t"><b>/${esc(s.name)}</b><small>${fmt(s.count)} kez kullanıldı</small></span></div>`).join('')}</div>
         <div class="spacer"></div>
         <div class="body a" style="--d:1.8s">/${esc(list[0].name)} yılın şarkısı oldu.</div>
       </div>` });
